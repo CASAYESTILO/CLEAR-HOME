@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ChevronDown, Heart, Menu, Search, ShoppingBag } from 'lucide-react';
 import { getSupabaseClient } from './lib/supabase';
+import AdminPanel from './AdminPanel';
 
 const fallbackCategories = [];
 
@@ -10,6 +11,8 @@ function formatPrice(price) {
 }
 
 export default function App() {
+  if (window.location.pathname.replace(/\\/$/, '') === '/admin') return <AdminPanel />;
+
   const [categories, setCategories] = useState(fallbackCategories);
   const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -128,6 +131,7 @@ export default function App() {
         <a className="brand footer-brand" href="#">CLEAR<span>HOME</span></a>
         <p>Diseño para vivir mejor.</p>
         <div className="social"><a href="https://instagram.com" aria-label="Instagram">Instagram</a><a href="https://facebook.com" aria-label="Facebook">Facebook</a></div>
+        <a className="admin-footer-link" href="/admin">Administración</a>
       </footer>
     </>
   );

@@ -1,6 +1,5 @@
 -- Clear Home catalog schema. Run this in Supabase Dashboard > SQL Editor.
--- Public visitors can read active catalog entries only; writes remain disabled until
--- the admin panel and its authenticated-user policies are configured.
+-- Public visitors can read active catalog entries only; writes require the admin role.
 
 create table if not exists public.categories (
   id uuid primary key default gen_random_uuid(),

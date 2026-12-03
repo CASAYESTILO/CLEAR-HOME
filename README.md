@@ -2,13 +2,30 @@
 
 Catálogo público para Clear Home (React + Vite + Supabase).
 
-## Conectar Supabase
+## Conectar Supabase y Netlify
 
-1. En Supabase, abre **SQL Editor**, pega y ejecuta `supabase/schema.sql`.
+1. En Supabase, ejecuta `supabase/schema.sql` en **SQL Editor**.
 2. Copia `.env.example` a `.env.local` y asigna la URL y la clave **publishable/anon** del proyecto.
-3. Instala y ejecuta: `npm install` y `npm run dev`.
-4. Para Netlify, añade las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en **Site configuration → Environment variables** y vuelve a desplegar.
+3. En Netlify añade `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en **Site configuration → Environment variables** y vuelve a desplegar.
 
-La clave publishable/anon está diseñada para uso en navegador. No configures ni publiques la clave `service_role` o una secret key en el frontend. El SQL activa RLS y permite lectura pública únicamente de categorías y productos activos; no habilita escrituras.
+No publiques nunca `service_role` ni una secret key en el frontend.
 
-Las imágenes deben guardarse en una URL accesible públicamente y cargarse en `image_url`. La moneda de ejemplo se muestra en USD.
+## Panel de administración
+
+El panel está disponible en `/admin` (por ejemplo `https://tu-sitio.netlify.app/admin`). Para habilitarlo:
+
+1. En **Supabase → SQL Editor**, ejecuta primero `supabase/schema.sql` si aún no lo hiciste y después `supabase/admin.sql`.
+2. Crea tu usuario de acceso en **Supabase → Authentication → Users → Add user**. Usa un correo tuyo y una contraseña segura. No hay registro público.
+3. Con ese usuario ya creado, ejecuta en SQL Editor lo siguiente, sustituyendo el correo por el mismo correo de la cuenta:
+
+   ```sql
+   insert into public.user_roles (user_id, role)
+   select id, 'admin' from auth.users where email = 'TU_CORREO'
+   on conflict (user_id) do update set role = excluded.role;
+   ```
+
+4. Abre `/admin`, inicia sesión con ese correo y contraseña. Desde el panel puedes crear, editar y eliminar categorías y productos, además de publicarlos u ocultarlos.
+
+La autorización se impone con RLS en Supabase; la clave pública por sí sola no concede permisos de escritura. Mantén protegida la cuenta de administrador y no compartas credenciales por chat.
+
+Las imágenes deben usar una URL pública accesible y la moneda se muestra en USD.
