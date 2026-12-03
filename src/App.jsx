@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ChevronDown, Heart, Menu, Search, ShoppingBag, Instagram, Facebook } from 'lucide-react';
+import { ArrowRight, ChevronDown, Heart, Menu, Search, ShoppingBag } from 'lucide-react';
 import { getSupabaseClient } from './lib/supabase';
 
 const fallbackCategories = [];
@@ -127,7 +127,7 @@ export default function App() {
       <footer>
         <a className="brand footer-brand" href="#">CLEAR<span>HOME</span></a>
         <p>Diseño para vivir mejor.</p>
-        <div className="social"><Instagram size={18} /><Facebook size={18} /></div>
+        <div className="social"><a href="https://instagram.com" aria-label="Instagram">Instagram</a><a href="https://facebook.com" aria-label="Facebook">Facebook</a></div>
       </footer>
     </>
   );
